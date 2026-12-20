@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zining Zhao ePortfolio</title>
+<meta name="claude:search" content="An engineering ePortfolio for an electrical engineering student focused on integrated circuit design, in three pages: About Me, a Capstone project entry and a Reflection. It shows pixelated die photos of sub-terahertz CMOS chips, a PS/PL architecture diagram of a Zynq SoC image-processing testbed, a design-evolution timeline, a trade-off chart and a risk matrix. It looks like a clean engineering datasheet with a cobalt title strip and IEEE-style figure captions and references.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e7eaf3);--mute:light-dark(#4a5163,#a3abc2);
+--zone:light-dark(#eef2ff,#121831);--line:light-dark(#cfd6ec,#28304f);
+--blue:light-dark(#1240e0,#5b82ff);--strip:#1240e0;--hot:light-dark(#e0401a,#ff7a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600;margin-top:.2em}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--blue)}
+img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.zone{background:var(--zone)}
+/* top strip */
+header{background:var(--strip);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(5vw,16px)}
+header b{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:6px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:#ffffff22}
+nav a[aria-current=page]{background:#fff;color:#1240e0}
+nav a:focus-visible,button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+section[data-page]{display:none}
+section[data-page].on{display:block}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cap{grid-template-columns:minmax(0,1fr)}.cap>div:first-child{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 48px;align-items:start}.cap>div:first-child>*:not(.plain){grid-column:1}.cap .plain{grid-column:2;grid-row:1/span 3;align-self:end}
+@media(max-width:900px){.cap>div:first-child{display:block}}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--mute)}
+.id{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.mono{width:76px;height:76px;border-radius:50%;background:var(--strip);color:#fff;display:grid;place-items:center;font:700 28px "Space Grotesk",sans-serif;flex:none}
+.id small{display:block;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;background:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--blue);color:var(--blue)}
+.btn.p{background:var(--blue);color:#fff}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
+figcaption b{color:var(--ink)}
+/* figures grid */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 0}
+.stats div{background:var(--bg);padding:16px}
+.stats strong{display:block;font:600 clamp(24px,3vw,34px)/1.1 "Space Grotesk",sans-serif;color:var(--blue)}
+.stats span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-bottom:6px}
+.label{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:6px;display:block}
+ol.ref{padding-left:0;list-style:none;font-size:15px;counter-reset:r}
+ol.ref li{counter-increment:r;display:grid;grid-template-columns:2.6em minmax(0,1fr);margin-bottom:8px}
+ol.ref li::before{content:"[" counter(r) "]";color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Space Grotesk",sans-serif;font-weight:600}
+.tcap{font:600 14px "Space Grotesk",sans-serif;text-align:center;margin:0 0 4px;color:var(--mute)}
+.scroll{overflow-x:auto}
+/* timeline */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;margin-top:8px}
+.step{border-top:4px solid var(--line);padding:16px 18px 0 0;position:relative}
+.step.done{border-color:var(--blue)}
+.step.now{border-color:var(--hot)}
+.step::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid currentColor}
+.step.done::before{color:var(--blue)}.step.now::before{color:var(--hot)}.step:not(.done):not(.now)::before{color:var(--line)}
+.step em{font-style:normal;font-size:14px;color:var(--mute);display:block}
+.step svg{width:100%;height:auto;margin:10px 0;background:var(--zone);border-radius:6px}
+.plain{border-left:4px solid var(--blue);padding:4px 0 4px 18px}
+.toggle{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.toggle button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#sys{width:100%;min-width:640px;height:auto;display:block}
+#sys .bx{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+#sys .rg{fill:var(--zone);stroke:var(--line)}
+#sys text{fill:var(--ink);font:500 13px Inter,sans-serif}
+#sys .t{font:600 14px "Space Grotesk",sans-serif}
+#sys .m{fill:var(--mute);font-size:12px}
+#sys .slot{fill:light-dark(#fff1ec,#2a1610);stroke:var(--hot);stroke-dasharray:6 4;stroke-width:2}
+#sys path{fill:none;stroke-width:3;transition:opacity .2s}
+#sys .video{stroke:var(--blue)}#sys .audio{stroke:var(--hot)}#sys .ctrl{stroke:var(--mute);stroke-dasharray:5 4}
+#sys.f-video .audio,#sys.f-video .ctrl,#sys.f-audio .video,#sys.f-audio .ctrl,#sys.f-ctrl .video,#sys.f-ctrl .audio{opacity:.12}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px}
+.refl{max-width:760px}
+.refl h3{margin-top:1.4em;color:var(--blue)}
+.refl p{font-size:17px}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.qs a{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink)}
+#risk{display:grid;grid-template-columns:7em repeat(5,minmax(52px,1fr));gap:3px;font-size:13px;min-width:420px}
+#risk div{padding:8px 4px;text-align:center;border-radius:3px;min-height:44px;display:grid;place-items:center;line-height:1.2}
+#risk .h{color:var(--mute);background:none}
+#risk b{display:block;font-size:13px}
+footer{background:var(--strip);color:#dfe6ff;font-size:14px}
+footer a{color:#fff}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:28px}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Zining Zhao</b>
+<nav aria-label="ePortfolio pages">
+<a href="#about" data-to="about">About me</a>
+<a href="#capstone" data-to="capstone">Capstone project</a>
+<a href="#reflection" data-to="reflection">Reflection</a>
+</nav></div></header>
+
+<main>
+<!-- ============ ABOUT ME ============ -->
+<section data-page="about" id="about-page">
+<div class="band"><div class="wrap hero">
+<div>
+<div class="id"><div class="mono" aria-hidden="true">ZZ</div><div><strong>Zining Zhao</strong><small>B.A.Sc. Electrical Engineering, University of British Columbia (expected Apr. 2027)</small></div></div>
+<h1>I design integrated circuits that work at the edge of what silicon can do.</h1>
+<p class="lede">I am a fourth-year electrical engineering student focused on RF, mm-wave and mixed-signal IC design. I have taken two sub-terahertz CMOS chips through the full flow in TSMC 65 nm, from schematic to DRC/LVS sign-off, and built the over-the-air measurement setup for one of them, a receiver operating above 1 THz.</p>
+<div class="chips"><span>High-speed mixed-signal ICs</span><span>SerDes</span><span>mm-wave / THz electronics</span><span>Computer architecture</span></div>
+<div class="btns"><a class="btn p" href="#capstone">See my capstone project</a><a class="btn" href="https://github.com/Zhao-IC">GitHub</a><a class="btn" href="https://orcid.org/0009-0002-5457-757X">ORCID</a></div>
+</div>
+<figure>
+<img src="img/die-360ghz-mosaic.jpg" alt="Pixelated die microphotograph of a two-channel 360 GHz phased-array source" width="900" height="887">
+<figcaption><b>Fig. 1.</b> Die microphotograph of the 360-GHz scalable phased-array source (1 mm², TSMC 65 nm CMOS) that I taped out as a research assistant, pixelated because the work is unpublished. Each channel has an injection-locked harmonic oscillator, an amplifier chain and a 120-GHz inter-chip coupling slot.</figcaption>
+</figure>
+</div>
+<div class="wrap stats">
+<div><strong>2</strong><span>CMOS tape-outs in TSMC 65 nm</span></div>
+<div><strong>0.36–1.1 THz</strong><span>Operating range of my chip designs</span></div>
+<div><strong>90.4%</strong><span>Major GPA (A+), Dean's List 2024–25</span></div>
+<div><strong>1</strong><span>IEEE MWTL manuscript in preparation</span></div>
+</div>
+</div>
+
+<div class="band zone"><div class="wrap two">
+<div>
+<h2>Academic journey</h2>
+<p>I began my B.A.Sc. at UBC in 2021 and chose electrical engineering because I wanted to understand computing from the transistor up. Courses in digital logic, microelectronics, signals and digital signal processing showed me that the hardest and most interesting problems sit where analog physics meets digital systems.</p>
+<p>From June 2025 to April 2026 I worked as a research assistant at Purple Mountain Laboratories and Southeast University in Nanjing, China, under Dr. Kaizhe Guo. That year turned coursework into silicon. I returned to UBC to complete my degree and to lead a six-member capstone team building a modular FPGA testbed for image-processing hardware accelerators.</p>
+<h3>Career aspirations</h3>
+<p>I plan to pursue graduate research and then a career in high-speed mixed-signal and wireline IC design, such as SerDes and clocking for data-centre links. My goal is to design the interfaces that move data between chips faster and more efficiently.</p>
+</div>
+<div>
+<h2>Technical skills</h2>
+<div class="card" style="margin-bottom:16px"><span class="label">IC design and verification</span>TSMC 65 nm tape-out, custom RF layout, DRC/LVS/PEX sign-off, 3D EM-circuit co-simulation, multi-cycle datapath architecture</div>
+<div class="card" style="margin-bottom:16px"><span class="label">EDA and simulation tools</span>Cadence Virtuoso, Ansys HFSS, Keysight ADS, ModelSim</div>
+<div class="card" style="margin-bottom:16px"><span class="label">Languages</span>Verilog HDL, Python</div>
+<div class="card"><span class="label">Lab and measurement</span>Over-the-air sub-THz testbeds, spectrum analyzers, oscilloscopes</div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Selected work</h2>
+<div class="three">
+<figure class="card">
+<img src="img/die-1thz-mosaic.jpg" alt="Pixelated die microphotograph of a 0.8 by 0.8 millimetre terahertz down-converter" width="900" height="876">
+<figcaption><b>Fig. 2.</b> 974–1096-GHz CMOS down-converter (0.8 mm × 0.8 mm, TSMC 65 nm). Pixelated as unpublished. The chip integrates an on-chip antenna, a double-balanced subharmonic mixer, LO doubler and amplifier, and an IF amplifier. I designed the over-the-air measurement testbed and the on-chip passives using 3D EM simulation in HFSS [1].</figcaption>
+</figure>
+<div class="card">
+<span class="label">32-bit multi-cycle microprocessor (ENGR 468)</span>
+<p>A Turing-complete Von Neumann CPU in Verilog with a custom ISA and a unified 34-bit datapath. A two-cycle fetch/execute state machine with write-enable masking removed single-port RAM structural hazards. Verified to 100% functional correctness with automated testbenches.</p>
+<a href="https://github.com/Zhao-IC/Multi-Cycle-Von-Neumann-CPU">View the code on GitHub</a>
+</div>
+<div class="card"><span class="label">360-GHz scalable phased-array source</span><p>A sub-THz radiating source that uses wireless inter-chip coupling to overcome routing bottlenecks. I drew custom transistor layouts to beat foundry-layout parasitics, designed the harmonic oscillator, amplifier stages and on-chip coupler, and modeled every passive in HFSS as S-parameters for post-layout simulation in ADS.</p><span class="label" style="margin-top:16px">Lab support</span><p style="margin:0">Designed on-chip couplers and EM-based impedance matching for several other lab tape-outs.</p>
+</div>
+</div>
+</div></div>
+
+<div class="band zone"><div class="wrap two">
+<div>
+<h2>What drives me</h2>
+<p>I am motivated by problems that can only be solved by understanding every layer, from device parasitics to system architecture. At 360 GHz, a foundry transistor layout was not good enough, so I drew my own. I enjoy that kind of first-principles work, and I enjoy explaining it: mentoring teammates through EM simulation and tape-out deadlines was one of the most rewarding parts of my research year. Living and working in both Canada and China has also taught me to collaborate across languages, time zones and engineering cultures.</p>
+</div>
+<div>
+<h2>Let's connect</h2>
+<p>I am looking for graduate research and industry opportunities in mixed-signal, RF and high-speed IC design. I would be glad to talk about my tape-outs or my capstone work.</p>
+<p><strong>Email:</strong> <a href="mailto:zining03@student.ubc.ca">zining03@student.ubc.ca</a><br><strong>GitHub:</strong> <a href="https://github.com/Zhao-IC">github.com/Zhao-IC</a><br><strong>ORCID:</strong> <a href="https://orcid.org/0009-0002-5457-757X">0009-0002-5457-757X</a><br><strong>Location:</strong> Kelowna, BC, Canada</p>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h3>Reference</h3>
+<ol class="ref">
+<li><span>Z. Zhang, Z. Zhao, Y. Wang, Y. Wang, K. Guo, and D. Zhao, "A 974–1096-GHz CMOS down-converter based on a fifth-order subharmonic mixer with spurious mixing product utilization," manuscript in preparation for <i>IEEE Microw. Wireless Technol. Lett.</i>, 2026.</span></li>
+</ol>
+</div></div>
+</section>
+
+<!-- ============ CAPSTONE ============ -->
+<section data-page="capstone" id="capstone-page">
+<div class="band"><div class="wrap hero cap">
+<div>
+<p class="label">ENGR 499 capstone · Group and design lead · Sep. 2026 – Apr. 2027</p>
+<h1>A modular testbed for image-processing hardware accelerators on the AMD Zynq-7000 SoC</h1>
+<p class="lede">Client: Microelectronics and Integrated Circuit Lab, School of Electronic Science and Engineering, Xiamen University (Dr. Yixiong Zhang). Supervisor: Dr. Loïc Markley, UBC.</p>
+<div class="plain">
+<h3>In plain terms</h3>
+<p style="margin:0">Researchers who design a new image-processing circuit need a reliable way to try it on real hardware and see the result on a screen. Today, the client's lab rebuilds that setup for every project. We are building one standard test bench: load pictures from an SD card, run them through the researcher's circuit, and show the result on an HDMI monitor. To test a new circuit, a researcher swaps one module and keeps everything else.</p>
+</div>
+</div>
+<figure>
+<div class="scroll card" style="padding:12px">
+<svg id="sys" viewBox="0 0 1000 420" role="img" aria-labelledby="sysT">
+<title id="sysT">Proposed PS/PL architecture. In the processing system, an SD controller, image file reader, BMP parser and frame buffer writer load BMP images into DDR3. In the programmable logic, a frame buffer reader fetches pixels over AXI from DDR3, passes them through a swappable image-processing module and display timing generator to an HDMI transmitter and monitor.</title>
+<rect class="rg" x="10" y="10" width="980" height="150" rx="8"/>
+<text class="t" x="24" y="36">PS: processing system (dual Arm Cortex-A9, software)</text>
+<rect class="bx" x="30" y="60" width="150" height="74" rx="6"/><text x="44" y="88">SD controller</text><text class="m" x="44" y="108">SDIO0, BMP files</text>
+<rect class="bx" x="215" y="60" width="160" height="74" rx="6"/><text x="229" y="88">Image file reader</text><text class="m" x="229" y="108">FAT file system</text>
+<rect class="bx" x="410" y="60" width="150" height="74" rx="6"/><text x="424" y="88">BMP parser</text><text class="m" x="424" y="108">header check, pixels</text>
+<rect class="bx" x="595" y="60" width="160" height="74" rx="6"/><text x="609" y="88">Frame buffer writer</text><text class="m" x="609" y="108">manual / slideshow</text>
+<rect class="bx" x="800" y="52" width="170" height="90" rx="6" style="fill:var(--zone)"/><text x="814" y="82">DDR3 memory</text><text class="m" x="814" y="102">1 GB, 32-bit</text><text class="m" x="814" y="120">frame buffer</text>
+<path class="ctrl" d="M180 97 H215"/><path class="ctrl" d="M375 97 H410"/><path class="ctrl" d="M560 97 H595"/><path class="ctrl" d="M755 97 H800"/>
+<rect class="rg" x="10" y="190" width="980" height="220" rx="8"/>
+<text class="t" x="24" y="216">PL: programmable logic (Artix-7 fabric, hardware)</text>
+<rect class="bx" x="30" y="250" width="160" height="80" rx="6"/><text x="44" y="280">Frame buffer</text><text x="44" y="298">reader</text><text class="m" x="44" y="318">AXI3 burst, S_AXI_HP0</text>
+<rect class="slot" x="225" y="240" width="190" height="100" rx="8"/><text x="240" y="272" style="fill:var(--hot);font-weight:600">Image-processing</text><text x="240" y="290" style="fill:var(--hot);font-weight:600">module</text><text class="m" x="240" y="312">swappable client algorithm</text>
+<rect class="bx" x="450" y="250" width="170" height="80" rx="6"/><text x="464" y="280">Display timing</text><text class="m" x="464" y="300">HS / VS / DE generation</text><text class="m" x="464" y="318">PCLK from MMCM</text>
+<rect class="bx" x="655" y="250" width="160" height="80" rx="6"/><text x="669" y="280">HDMI transmitter</text><text class="m" x="669" y="300">SiI9022 (TX1) or</text><text class="m" x="669" y="318">PL TMDS (TX2)</text>
+<rect class="bx" x="850" y="245" width="120" height="90" rx="6" style="fill:var(--ink)"/><text x="866" y="295" style="fill:var(--bg)">HDMI monitor</text>
+<path class="video" d="M885 142 V170 H110 V250"/><text class="m" x="300" y="184">AXI3 burst read from DDR3</text>
+<path class="video" d="M190 290 H225"/><path class="video" d="M415 290 H450"/><path class="video" d="M620 290 H655"/><path class="video" d="M815 290 H850"/>
+<text class="m" x="460" y="360">24-bit RGB D[23:0], HS, VS, DE</text><text class="m" x="818" y="372">TMDS ×4</text>
+</svg>
+</div>
+<div class="key"><span><i style="background:var(--mute)"></i>Software (PS)</span><span><i style="background:var(--blue)"></i>Pixel data path</span><span><i style="background:var(--hot)"></i>Swappable module</span></div>
+<figcaption><b>Fig. 1.</b> Proposed PS/PL architecture [1]. Software on the Arm cores loads 24-bit BMP images from the SD card into a DDR3 frame buffer. Hardware in the PL reads frames over the AXI high-performance port [2], [3], passes them through the swappable image-processing module, and drives the HDMI output [5]. Only the dashed module changes between experiments.</figcaption>
+</figure>
+</div></div>
+
+<div class="band zone"><div class="wrap three">
+<div><span class="label">Why: objectives</span><p>The client's growing image-processing group rebuilds its validation setup for every project, and its six PhD researchers spend time on essential but low-impact work. A standard testbed gives controlled, unbiased comparisons on identical hardware.</p></div>
+<div><span class="label">How: process</span><p>Client interviews, stakeholder analysis and a scope agreement, then concept selection, requirements with measurable thresholds, a system context diagram and a detailed PS/PL architecture, with a risk matrix guiding what we build first.</p></div>
+<div><span class="label">What: outcomes (Term 1)</span><p>Problem definition and concept selection are complete, specifications are drafted, and the preliminary design and build are in progress. Testing and delivery to the client are planned for Term 2.</p></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>How the design evolved</h2>
+<p>Each stage narrowed the design. We kept only what served the client's real need: accurate hardware testing without rebuilding the setup.</p>
+<div class="steps">
+<div class="step done"><em>Problem definition · done</em><h3>Understand the lab</h3>
+<svg viewBox="0 0 200 90" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-dasharray="4 3"><rect x="10" y="16" width="44" height="26" rx="3"/><rect x="10" y="50" width="44" height="26" rx="3"/><rect x="146" y="30" width="44" height="30" rx="3"/><path d="M54 29 H146 M54 63 H146"/></g><text x="15" y="33" font-size="9" fill="currentColor">setup A</text><text x="15" y="67" font-size="9" fill="currentColor">setup B</text><text x="150" y="49" font-size="9" fill="currentColor">screen</text></svg>
+<p>With the client coordinator, we mapped why every project rebuilt its own bench and who would gain or lose from a shared one: lab users, future developers, our team and course staff.</p></div>
+<div class="step done"><em>Concept selection · done</em><h3>Pick the platform</h3>
+<svg viewBox="0 0 200 90" aria-hidden="true"><path d="M20 80 V10 M20 80 H190" stroke="currentColor" fill="none"/><rect x="110" y="12" width="76" height="34" fill="#1240e0" opacity=".15"/><circle cx="45" cy="22" r="5" fill="currentColor"/><circle cx="160" cy="26" r="6" fill="#1240e0"/><circle cx="110" cy="66" r="5" fill="currentColor"/><circle cx="172" cy="72" r="5" fill="currentColor"/></svg>
+<p>An FPGA alone is flexible but slow to set up; a custom board or ASIC is fast but costly with long lead times. A programmable Zynq SoC on the AC880 board lands in the target zone (Fig. 2).</p></div>
+<div class="step done"><em>Scope and specification · drafted</em><h3>Narrow the scope</h3>
+<svg viewBox="0 0 200 90" aria-hidden="true"><rect x="10" y="12" width="180" height="66" rx="4" fill="none" stroke="currentColor" stroke-dasharray="4 3"/><text x="20" y="30" font-size="9" fill="currentColor" opacity=".5">audio · video · camera</text><rect x="40" y="40" width="120" height="28" rx="4" fill="none" stroke="#1240e0" stroke-width="2"/><text x="52" y="58" font-size="10" fill="#1240e0">SD BMP → HDMI</text></svg>
+<p>Early multimedia ideas such as audio and video playback and live camera input moved out of scope. We committed to one complete path: SD-card BMP input, DDR3 buffering, one PL algorithm and HDMI output, within $500 and by Apr. 9, 2027.</p></div>
+<div class="step now"><em>Preliminary design · in progress</em><h3>Split hardware and software</h3>
+<svg viewBox="0 0 200 90" aria-hidden="true"><rect x="10" y="10" width="180" height="30" rx="4" fill="none" stroke="currentColor"/><text x="18" y="29" font-size="10" fill="currentColor">PS: file, parse, write</text><rect x="10" y="50" width="180" height="30" rx="4" fill="none" stroke="currentColor"/><rect x="74" y="54" width="52" height="22" rx="3" fill="none" stroke="#e0401a" stroke-dasharray="4 3"/><text x="18" y="69" font-size="10" fill="currentColor">PL:</text><text x="80" y="69" font-size="9" fill="#e0401a">module</text></svg>
+<p>The system context diagram became a detailed PS/PL architecture (Fig. 1). File handling stays in software; pixel work moves to hardware. The HDMI transmitter choice (SiI9022 or PL TMDS) is still being evaluated.</p></div>
+</div>
+</div></div>
+
+<div class="band zone"><div class="wrap two">
+<figure>
+<div class="card" style="padding:12px">
+<svg id="trade" viewBox="0 0 520 340" role="img" aria-labelledby="tradeT" style="width:100%;height:auto">
+<title id="tradeT">Trade-off chart of programmability versus hardware performance. FPGA only is flexible but low performance. Custom board and ASIC are high performance but inflexible. The AC880 testbed sits in the target zone of high flexibility and high performance.</title>
+<rect x="260" y="30" width="240" height="120" fill="var(--blue)" opacity=".12"/>
+<text x="272" y="140" style="fill:var(--blue);font:600 13px Inter,sans-serif">Target zone</text>
+<path d="M60 300 V20 M60 300 H505" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
+<path d="M60 160 H505 M282 300 V20" stroke="var(--line)" stroke-dasharray="4 4" fill="none"/>
+<text x="20" y="160" transform="rotate(-90 20 160)" text-anchor="middle" style="fill:var(--mute);font:13px Inter,sans-serif">Programmability and flexibility</text>
+<text x="282" y="328" text-anchor="middle" style="fill:var(--mute);font:13px Inter,sans-serif">Hardware performance</text>
+<circle cx="110" cy="70" r="8" fill="var(--ink)"/><text x="124" y="75" style="fill:var(--ink);font:13px Inter,sans-serif">FPGA only</text>
+<circle cx="420" cy="62" r="10" fill="var(--blue)"/><text x="410" y="96" text-anchor="end" style="fill:var(--blue);font:600 14px Inter,sans-serif">Our AC880 testbed</text>
+<circle cx="300" cy="245" r="8" fill="var(--ink)"/><text x="314" y="250" style="fill:var(--ink);font:13px Inter,sans-serif">Custom board</text>
+<circle cx="460" cy="275" r="8" fill="var(--ink)"/><text x="448" y="280" text-anchor="end" style="fill:var(--ink);font:13px Inter,sans-serif">ASIC</text>
+</svg>
+</div>
+<figcaption><b>Fig. 2.</b> Existing options force a trade-off [1]. Separate FPGA builds repeat the setup for every algorithm; a custom board or ASIC brings high cost and long lead time. The programmable AC880 testbed targets both flexibility and real hardware performance.</figcaption>
+</figure>
+<div>
+<h2>Hardware platform</h2>
+<p>The design is constrained to the client's AC880 board, built around the XC7Z020CLG484-2 SoC [2].</p>
+<div class="stats" style="margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))">
+<div><strong>2 × A9</strong><span>Arm Cortex-A9 cores, 1 GB DDR3 (PS)</span></div>
+<div><strong>53,200</strong><span>LUTs in the Artix-7 fabric (PL)</span></div>
+<div><strong>220</strong><span>DSP slices for pixel arithmetic</span></div>
+<div><strong>4.9 Mb</strong><span>Block RAM for line and frame buffering</span></div>
+</div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Requirements and how we will verify them</h2>
+<p class="tcap">TABLE I. Design requirements and verification methods [1]</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Requirement</th><th>Target</th><th>Verification</th></tr></thead>
+<tbody>
+<tr><td>SD-to-HDMI data path</td><td>Functional end to end</td><td>End-to-end testing</td></tr>
+<tr><td>Input format</td><td>24-bit BMP</td><td>Header tests</td></tr>
+<tr><td>Image capacity</td><td>More than 50 images</td><td>50-image test</td></tr>
+<tr><td>Switching latency</td><td>Less than 1 s per switch</td><td>Timing measurement with physical buttons</td></tr>
+<tr><td>Playback control</td><td>Manual and slideshow</td><td>Functional tests</td></tr>
+<tr><td>PL processing</td><td>Matches the reference output</td><td>Pixel comparison against reference images</td></tr>
+<tr><td>Swappable module</td><td>Documented interface</td><td>Time required to replace an algorithm</td></tr>
+<tr><td>Stability</td><td>Full-load operation for at least 20 min</td><td>Soak test; mean time between failures</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px;font-size:15px;color:var(--mute)">Final thresholds for image size, display mode and test duration are being confirmed with the client.</p>
+</div></div>
+
+<div class="band zone"><div class="wrap two">
+<figure>
+<p class="tcap">TABLE II. Risk matrix: probability × impact [1]</p>
+<div class="scroll"><div id="risk" role="img" aria-label="Risk matrix. K1 PS-PL integration delay is likely and major, score 16. K2 HDMI timing and K3 DDR/AXI frame transfer are moderate and major, score 12. K4 is moderate and significant, score 9. K8 is unlikely and major, score 8. K5 to K7 are unlikely and significant, score 6."></div></div>
+<figcaption style="margin-top:10px"><b>Fig. 3.</b> Risk assessment. The three highest risks set our build order: K1 PS–PL integration delay (16), K2 HDMI timing or sync failure (12), and K3 DDR/AXI frame-transfer errors (12).</figcaption>
+</figure>
+<div>
+<h2>My role as group and design lead</h2>
+<div class="card"><ul>
+<li>Led a six-member team split into technical development (PL and PS developers) and coordination and documentation (client, documentation and deliverables leads).</li>
+<li>Owned the system design: concept selection, the PS/PL partition and the preliminary architecture in Fig. 1.</li>
+<li>Translated the client's needs into measurable requirements and verification methods (Table I).</li>
+<li>Used the risk matrix to put PS–PL integration, HDMI timing and DDR/AXI transfers first in the build plan.</li>
+</ul></div>
+<h3 style="margin-top:24px">Next steps (Term 2)</h3>
+<p>Bring up bare-metal C++ or Linux on the PS, implement the AXI interfaces and PL subsystem, then run the verification plan: correct image display, switching latency with physical buttons, and a 20-minute full-load stability test.</p>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h3>References</h3>
+<ol class="ref">
+<li><span>J. Lin, J. Lyu, J. Xu, Z. Zhao, M. Liu, and H. Lyu, "A modular testbed for hardware accelerator serving image processing algorithms based on AMD Zynq-7000 SoC," ENGR 499 design brief presentation, School of Engineering, Univ. British Columbia, Kelowna, BC, Canada, Nov. 2026.</span></li>
+<li><span>Xilinx, Inc., "Zynq-7000 SoC technical reference manual," UG585, v1.14, Jun. 2023.</span></li>
+<li><span>Arm Ltd., "AMBA AXI and ACE protocol specification," IHI 0022E, Feb. 2013.</span></li>
+<li><span>Microsoft Corp., "Bitmap storage," Win32 documentation. [Online]. Available: https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-storage</span></li>
+<li><span>HDMI Licensing, LLC, "High-Definition Multimedia Interface specification, version 1.4b," Oct. 2011.</span></li>
+</ol>
+</div></div>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section data-page="reflection" id="reflection-page">
+<div class="band"><div class="wrap refl">
+<p class="label">Reflection · Capstone, Term 1</p>
+<h1>Design is a loop, and engineers answer for what leaves it</h1>
+<div class="qs"><a href="#r1">Design process</a><a href="#r2">Attributes of an engineer</a><a href="#r3">Role in society</a><a href="#r4">Strengths and growth</a></div>
+
+<h3 id="r1">What I learned about the design process</h3>
+<p>Capstone taught me that design is a loop of narrowing, not a straight line. Our early concept was a broad multimedia system with audio, video and camera input. Only after stakeholder analysis with our client did the real requirement appear: an accurate, reusable way to test one image-processing accelerator without rebuilding the setup. Cutting scope felt like losing features, but it gave every later decision, from the PS/PL split to our verification plan, a clear test. I now treat each prototype as a question to answer, and I record each decision with its evidence.</p>
+
+<h3 id="r2">The most important attributes of an engineer</h3>
+<p>I believe they are rigor, clear communication and ownership. Rigor means verifying before claiming, a lesson from two TSMC 65 nm tape-outs where one unchecked parasitic can waste months of fabrication. Communication matters because a six-member team moves only as fast as its shared specification. Ownership means answering for the result, including the parts I delegated.</p>
+
+<h3 id="r3">The engineer's role and responsibilities in society</h3>
+<p>Engineers are trusted with systems the public cannot inspect, from the chips in a phone to the imaging equipment in a hospital. That trust carries a duty to be honest about limits, to protect safety and privacy, and to build things others can maintain. Building a testbed that a research lab will rely on made this concrete: if our results are overstated, their research conclusions inherit the error.</p>
+
+<h3 id="r4">My strengths and where I will grow</h3>
+<p>My strengths are depth in RF and mixed-signal IC design, persistence through long debugging cycles, and the ability to connect circuit-level detail to system goals. My main growth area is delegation. As team lead, I tended to absorb integration work myself instead of distributing it early. Next term I will write weekly task breakdowns, time-box my own debugging, and ask teammates for design reviews before integration rather than after. I will also deepen my verification skills, because both silicon and FPGA work punish untested assumptions.</p>
+</div></div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:24px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between">
+<span>Zining Zhao · Electrical Engineering, University of British Columbia</span>
+<span><a href="mailto:zining03@student.ubc.ca">zining03@student.ubc.ca</a> · <a href="https://github.com/Zhao-IC">GitHub</a></span>
+</div></footer>
+
+<script>
+{
+const pages=['about','capstone','reflection'];
+const sub={r1:'reflection',r2:'reflection',r3:'reflection',r4:'reflection'};
+function show(){
+  const h=location.hash.slice(1);
+  const p=pages.includes(h)?h:(sub[h]||'about');
+  document.querySelectorAll('section[data-page]').forEach(s=>s.classList.toggle('on',s.dataset.page===p));
+  document.querySelectorAll('nav a').forEach(a=>a.dataset.to===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(pages.includes(h)||!h)window.scrollTo(0,0);else document.getElementById(h)?.scrollIntoView();
+}
+addEventListener('hashchange',show);show();
+const P=['Almost certain','Likely','Moderate','Unlikely','Rarely'],I=['Insignificant','Minor','Significant','Major','Severe'];
+const K={'1,3':'K1','2,3':'K2, K3','2,2':'K4','3,2':'K5–K7','3,3':'K8'};
+const col=v=>v>=15?'#c62828':v>=10?'#ef8a2f':v>=5?'#f5d34f':'#6aa84f';
+let g='<div class="h"></div>'+I.map(x=>'<div class="h">'+x+'</div>').join('');
+P.forEach((p,r)=>{g+='<div class="h" style="justify-items:start">'+p+'</div>';I.forEach((x,c)=>{const v=(5-r)*(c+1),k=K[r+','+c];g+='<div style="background:'+col(v)+';color:#111'+(k?';outline:2px solid #111;outline-offset:-2px':'')+'">'+(k?'<b>'+k+'</b>':'')+v+'</div>'})});
+document.getElementById('risk').innerHTML=g;
+}
+</script>
+</body>
+</html>
