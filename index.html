@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zining Zhao ePortfolio</title>
-<meta name="claude:search" content="An engineering ePortfolio for an electrical engineering student focused on integrated circuit design, in three pages: About Me, a Capstone project entry and a Reflection. It shows pixelated die photos of sub-terahertz CMOS chips, a PS/PL architecture diagram of a Zynq SoC image-processing testbed, a design-evolution timeline, a trade-off chart and a risk matrix. It looks like a clean engineering datasheet with a cobalt title strip and IEEE-style figure captions and references.">
+<meta name="claude:search" content="An engineering ePortfolio for an electrical engineering student focused on integrated circuit design, in three pages: About Me, a Capstone project entry and a Reflection. It shows pixelated die photos of sub-terahertz CMOS chips, a PS/PL architecture diagram of a Zynq SoC image-processing testbed, a design-evolution timeline, a trade-off chart and a risk matrix. It has a minimal white layout with black type and IEEE-style figure captions and references.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e7eaf3);--mute:light-dark(#4a5163,#a3abc2);
 --zone:light-dark(#eef2ff,#121831);--line:light-dark(#cfd6ec,#28304f);
---blue:light-dark(#1240e0,#5b82ff);--strip:#1240e0;--hot:light-dark(#e0401a,#ff7a52)}
+--blue:light-dark(#111,#5b82ff);--strip:#fff;--hot:light-dark(#c2410c,#ff7a52)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -34,7 +34,7 @@ header b{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:auto
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:6px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover{background:#ffffff22}
-nav a[aria-current=page]{background:#fff;color:#1240e0}
+nav a[aria-current=page]{background:#fff;color:#111}
 nav a:focus-visible,button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
 section[data-page]{display:none}
 section[data-page].on{display:block}
@@ -113,6 +113,38 @@ footer a{color:#fff}
 @media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:28px}}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* minimal white theme */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6b6b6b;--zone:#fafafa;--line:#e6e6e6;--blue:#111;--strip:#fff;--hot:#c2410c}
+body{font-family:Inter,system-ui,sans-serif}
+h1,h2,h3,header b,.stats strong,th,.tcap,#sys .t{font-family:Inter,system-ui,sans-serif!important;letter-spacing:-.02em}
+h1{font-weight:600}h2{font-weight:600}
+a{color:#111;text-underline-offset:3px}
+.label{color:var(--mute);font-weight:500}
+main .band+.band,.band.zone{border-top:1px solid var(--line)}
+.zone{background:#fff}
+header{background:rgba(255,255,255,.96);color:#111;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+header b{font-weight:600;font-size:17px}
+nav a{color:var(--mute);border-radius:0}
+nav a:hover{background:none;color:#111}
+nav a[aria-current=page]{background:none;color:#111;box-shadow:inset 0 -2px 0 #111}
+nav a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid #111;outline-offset:2px}
+.mono{background:#fff;color:#111;border:1px solid #111;font-weight:500;font-family:Inter,sans-serif}
+.btn{border:1px solid #111;color:#111;border-radius:4px;font-weight:500}
+.btn.p{background:#111;color:#fff}
+.chips span{border-color:var(--line);color:var(--mute)}
+.stats strong{color:#111;font-weight:600}
+.card{border-radius:4px}
+.step{border-top-width:2px}
+.step.done{border-color:#111}.step.done::before{color:#111}
+.step::before{width:12px;height:12px;top:-7px;border-width:2px}
+.step svg{background:#fafafa}
+.plain{border-left:2px solid #111}
+.note{background:#fafafa;border-radius:4px;color:var(--mute)}
+.note b{color:#111}
+footer{background:#fff;color:var(--mute);border-top:1px solid var(--line)}
+footer a{color:#111}
+#sys .slot{fill:#fff7f3}
 </style>
 </head>
 <body>
@@ -136,7 +168,7 @@ footer a{color:#fff}
 </div>
 <figure>
 <img src="img/die-360ghz-mosaic.jpg" alt="Pixelated die microphotograph of a two-channel 360 GHz phased-array source" width="900" height="889">
-<figcaption><b>Fig. 1.</b> Die microphotograph of the 360-GHz scalable phased-array source (1 mm², TSMC 65 nm CMOS) that I taped out as a research assistant, Because this work is not yet published, the circuit core is pixelated and only the die outline and bond pads are shown. Each channel has an injection-locked harmonic oscillator, an amplifier chain and a 120-GHz inter-chip coupling slot.</figcaption>
+<figcaption><b>Fig. 1.</b> Die microphotograph of the 360-GHz scalable phased-array source (1 mm², TSMC 65 nm CMOS) that I taped out as a research assistant. Because this work is not yet published, the circuit core is pixelated and only the die outline and bond pads are shown. Each channel has an injection-locked harmonic oscillator, an amplifier chain and a 120-GHz inter-chip coupling slot.</figcaption>
 </figure>
 </div>
 <div class="wrap stats">
@@ -257,13 +289,13 @@ footer a{color:#fff}
 <svg viewBox="0 0 200 90" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-dasharray="4 3"><rect x="10" y="16" width="44" height="26" rx="3"/><rect x="10" y="50" width="44" height="26" rx="3"/><rect x="146" y="30" width="44" height="30" rx="3"/><path d="M54 29 H146 M54 63 H146"/></g><text x="15" y="33" font-size="9" fill="currentColor">setup A</text><text x="15" y="67" font-size="9" fill="currentColor">setup B</text><text x="150" y="49" font-size="9" fill="currentColor">screen</text></svg>
 <p>With the client coordinator, we mapped why every project rebuilt its own bench and who would gain or lose from a shared one: lab users, future developers, our team and course staff.</p></div>
 <div class="step done"><em>Concept selection · done</em><h3>Pick the platform</h3>
-<svg viewBox="0 0 200 90" aria-hidden="true"><path d="M20 80 V10 M20 80 H190" stroke="currentColor" fill="none"/><rect x="110" y="12" width="76" height="34" fill="#1240e0" opacity=".15"/><circle cx="45" cy="22" r="5" fill="currentColor"/><circle cx="160" cy="26" r="6" fill="#1240e0"/><circle cx="110" cy="66" r="5" fill="currentColor"/><circle cx="172" cy="72" r="5" fill="currentColor"/></svg>
+<svg viewBox="0 0 200 90" aria-hidden="true"><path d="M20 80 V10 M20 80 H190" stroke="currentColor" fill="none"/><rect x="110" y="12" width="76" height="34" fill="#111" opacity=".15"/><circle cx="45" cy="22" r="5" fill="currentColor"/><circle cx="160" cy="26" r="6" fill="#111"/><circle cx="110" cy="66" r="5" fill="currentColor"/><circle cx="172" cy="72" r="5" fill="currentColor"/></svg>
 <p>An FPGA alone is flexible but slow to set up; a custom board or ASIC is fast but costly with long lead times. A programmable Zynq SoC on the AC880 board lands in the target zone (Fig. 2).</p></div>
 <div class="step done"><em>Scope and specification · drafted</em><h3>Narrow the scope</h3>
-<svg viewBox="0 0 200 90" aria-hidden="true"><rect x="10" y="12" width="180" height="66" rx="4" fill="none" stroke="currentColor" stroke-dasharray="4 3"/><text x="20" y="30" font-size="9" fill="currentColor" opacity=".5">audio · video · camera</text><rect x="40" y="40" width="120" height="28" rx="4" fill="none" stroke="#1240e0" stroke-width="2"/><text x="52" y="58" font-size="10" fill="#1240e0">SD BMP → HDMI</text></svg>
+<svg viewBox="0 0 200 90" aria-hidden="true"><rect x="10" y="12" width="180" height="66" rx="4" fill="none" stroke="currentColor" stroke-dasharray="4 3"/><text x="20" y="30" font-size="9" fill="currentColor" opacity=".5">audio · video · camera</text><rect x="40" y="40" width="120" height="28" rx="4" fill="none" stroke="#111" stroke-width="2"/><text x="52" y="58" font-size="10" fill="#111">SD BMP → HDMI</text></svg>
 <p>Early multimedia ideas such as audio and video playback and live camera input moved out of scope. We committed to one complete path: SD-card BMP input, DDR3 buffering, one PL algorithm and HDMI output, within $500 and by Apr. 9, 2027.</p></div>
 <div class="step now"><em>Preliminary design · in progress</em><h3>Split hardware and software</h3>
-<svg viewBox="0 0 200 90" aria-hidden="true"><rect x="10" y="10" width="180" height="30" rx="4" fill="none" stroke="currentColor"/><text x="18" y="29" font-size="10" fill="currentColor">PS: file, parse, write</text><rect x="10" y="50" width="180" height="30" rx="4" fill="none" stroke="currentColor"/><rect x="74" y="54" width="52" height="22" rx="3" fill="none" stroke="#e0401a" stroke-dasharray="4 3"/><text x="18" y="69" font-size="10" fill="currentColor">PL:</text><text x="80" y="69" font-size="9" fill="#e0401a">module</text></svg>
+<svg viewBox="0 0 200 90" aria-hidden="true"><rect x="10" y="10" width="180" height="30" rx="4" fill="none" stroke="currentColor"/><text x="18" y="29" font-size="10" fill="currentColor">PS: file, parse, write</text><rect x="10" y="50" width="180" height="30" rx="4" fill="none" stroke="currentColor"/><rect x="74" y="54" width="52" height="22" rx="3" fill="none" stroke="#c2410c" stroke-dasharray="4 3"/><text x="18" y="69" font-size="10" fill="currentColor">PL:</text><text x="80" y="69" font-size="9" fill="#c2410c">module</text></svg>
 <p>The system context diagram became a detailed PS/PL architecture (Fig. 1). File handling stays in software; pixel work moves to hardware. The HDMI transmitter choice (SiI9022 or PL TMDS) is still being evaluated.</p></div>
 </div>
 </div></div>
